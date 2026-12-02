@@ -1,0 +1,52 @@
+#include <iostream>
+#include <climits>
+using namespace std;
+
+int n;
+int cost[10][10];
+bool visited[10];
+int minCost = INT_MAX;
+
+void tsp(int current, int count, int totalCost) {
+
+    if (count == n) {
+        if (cost[current][0] != 0) {
+            int finalCost = totalCost + cost[current][0];
+
+            if (finalCost < minCost)
+                minCost = finalCost;
+        }
+        return;
+    }
+
+    for (int i = 0; i < n; i++) {
+        if (!visited[i] && cost[current][i] != 0) {
+
+            visited[i] = true;
+
+            tsp(i, count + 1, totalCost + cost[current][i]);
+
+            visited[i] = false;
+        }
+    }
+}
+
+int main() {
+
+    cout << "Enter number of cities: ";
+    cin >> n;
+
+    cout << "Enter cost matrix:\n";
+
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < n; j++)
+            cin >> cost[i][j];
+
+    visited[0] = true;
+
+    tsp(0, 1, 0);
+
+    cout << "\nMinimum cost of tour = " << minCost << endl;
+
+    return 0;
+}
